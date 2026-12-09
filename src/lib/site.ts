@@ -59,7 +59,7 @@ export const whatsappNumber = siteConfig.social.whatsapp.split("/").pop() ?? "";
 
 export const bricks = {
   featuredLimit: 6,
-  perPage: 9,
+  perPage: 10,
 };
 
 const address = siteConfig.contact.address;

@@ -233,9 +233,8 @@ export async function getCars(filters: CarFilters, perPage = 9): Promise<CarResu
     const ascending = filters.sort === "price_asc" || filters.sort === "mileage_asc";
     query = query.order(orderColumn, { ascending });
 
-    const totalPages = 1;
-    const page = Math.min(Math.max(1, filters.page ?? 1), totalPages);
-    const start = (page - 1) * perPage;
+    const requestedPage = Math.max(1, filters.page ?? 1);
+    const start = (requestedPage - 1) * perPage;
     const { data, count, error } = await query.range(start, start + perPage - 1);
 
     if (error) throw error;
@@ -256,6 +255,7 @@ export async function getCars(filters: CarFilters, perPage = 9): Promise<CarResu
 
     const total = count ?? data?.length ?? 0;
     const pages = Math.max(1, Math.ceil(total / perPage));
+    const page = Math.min(requestedPage, pages);
 
     return {
       cars: (data ?? []) as Car[],
